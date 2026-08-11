@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Release</title>
+
+  <style>
+    body {
+      background: #0d1117;
+      color: #39ff14;
+      font-family: Consolas, monospace;
+      padding: 40px 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    #terminal {
+      white-space: pre-line;
+      line-height: 1.8;
+      min-height: 320px;
+    }
+
+    button {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 18px;
+      background: transparent;
+      border: 1px solid #39ff14;
+      color: #39ff14;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    #message {
+      display: none;
+      margin-top: 30px;
+      color: white;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="terminal"></div>
+
+  <button id="giftButton" onclick="openGift()">
+    sudo open-present
+  </button>
+
+  <div id="message">
+    ❤️ Happy Birthday!<br><br>
+    Mong tuổi mới của anh luôn bình an và hạnh phúc.<br><br>
+    Check behind your laptop 👀
+  </div>
+
+  <script>
+    const lines = [
+      "> Initializing birthday_release_2026...",
+      "> Checking user...",
+      "✓ Backend Developer detected",
+      "> Installing happiness...",
+      "████████████████ 100%",
+      "> Applying patches...",
+      "✓ Stress reduced",
+      "✓ Happiness +100",
+      "✓ Love support: ENABLED",
+      "",
+      "Deployment successful 🎉"
+    ];
+
+    let index = 0;
+
+    function printLine() {
+      if (index < lines.length) {
+        document.getElementById("terminal").innerHTML += lines[index] + "\n";
+        index++;
+        setTimeout(printLine, 600);
+      } else {
+        document.getElementById("giftButton").style.display = "inline-block";
+      }
+    }
+
+    function openGift() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    printLine();
+  </script>
+</body>
+</html>
